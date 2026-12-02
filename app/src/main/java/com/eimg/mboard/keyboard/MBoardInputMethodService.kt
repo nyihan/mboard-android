@@ -1,5 +1,6 @@
 package com.eimg.mboard.keyboard
 
+import android.content.res.Configuration
 import android.inputmethodservice.InputMethodService
 import android.os.SystemClock
 import android.text.InputType
@@ -9,10 +10,12 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.eimg.mboard.R
 import com.eimg.mboard.core.BurmeseComposition
 import com.eimg.mboard.core.EnglishFieldLayout
 import com.eimg.mboard.core.KeyAction
 import com.eimg.mboard.core.KeySpec
+import com.eimg.mboard.core.KeyboardBottomInset
 import com.eimg.mboard.core.KeyboardLayer
 import com.eimg.mboard.core.KeyboardPreferences
 import com.eimg.mboard.core.KeyboardState
@@ -43,13 +46,27 @@ class MBoardInputMethodService : InputMethodService() {
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
-            (target as KeyboardView).setSystemBarInsets(bars.left, bars.right, bars.bottom)
+            val tappable = insets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom
+            val gestures = insets.getInsets(WindowInsetsCompat.Type.systemGestures()).bottom
+            val bottom = KeyboardBottomInset.resolve(
+                navigationBarsBottom = bars.bottom,
+                tappableElementBottom = tappable,
+                systemGesturesBottom = gestures,
+                gestureSpacing = resources.getDimensionPixelSize(R.dimen.keyboard_gesture_bottom_spacing)
+            )
+            (target as KeyboardView).setSystemBarInsets(bars.left, bars.right, bottom)
             insets
         }
         keyboardView = view
         syncPreferences()
         view.render(state)
         return view
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        render()
+        keyboardView?.requestApplyInsets()
     }
 
     override fun onStartInput(attribute: EditorInfo?, restarting: Boolean) {

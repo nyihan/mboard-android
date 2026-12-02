@@ -21,9 +21,12 @@ class KeyboardView(
 ) : LinearLayout(context) {
 
     private val density = resources.displayMetrics.density
-    private val portrait = resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
-    private val rowHeight = (if (portrait) 50 else 42) * density
-    private val numberRowHeight = (if (portrait) 38 else 32) * density
+    private val portrait: Boolean
+        get() = resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+    private val rowHeight: Float
+        get() = (if (portrait) 50 else 42) * density
+    private val numberRowHeight: Float
+        get() = (if (portrait) 38 else 32) * density
     private val keyMargin = (2f * density).toInt()
     private val sidePadding = (4f * density).toInt()
     private val topPadding = (6f * density).toInt()
