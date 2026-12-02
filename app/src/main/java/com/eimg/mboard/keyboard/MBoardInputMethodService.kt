@@ -10,7 +10,6 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.eimg.mboard.R
 import com.eimg.mboard.core.BurmeseComposition
 import com.eimg.mboard.core.EnglishFieldLayout
 import com.eimg.mboard.core.KeyAction
@@ -46,13 +45,12 @@ class MBoardInputMethodService : InputMethodService() {
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
-            val tappable = insets.getInsets(WindowInsetsCompat.Type.tappableElement()).bottom
             val gestures = insets.getInsets(WindowInsetsCompat.Type.systemGestures()).bottom
+            val mandatory = insets.getInsets(WindowInsetsCompat.Type.mandatorySystemGestures()).bottom
             val bottom = KeyboardBottomInset.resolve(
                 navigationBarsBottom = bars.bottom,
-                tappableElementBottom = tappable,
-                systemGesturesBottom = gestures,
-                gestureSpacing = resources.getDimensionPixelSize(R.dimen.keyboard_gesture_bottom_spacing)
+                mandatorySystemGesturesBottom = mandatory,
+                systemGesturesBottom = gestures
             )
             (target as KeyboardView).setSystemBarInsets(bars.left, bars.right, bottom)
             insets

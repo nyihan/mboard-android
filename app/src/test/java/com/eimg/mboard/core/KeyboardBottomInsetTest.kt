@@ -6,27 +6,37 @@ import org.junit.Test
 class KeyboardBottomInsetTest {
 
     @Test
-    fun threeButtonNavigationKeepsFullBarHeight() {
-        assertEquals(144, KeyboardBottomInset.resolve(144, 144, 0, 18))
+    fun threeButtonNavigationUsesTheNavigationBarHeight() {
+        assertEquals(144, KeyboardBottomInset.resolve(144, 0, 0))
     }
 
     @Test
-    fun threeButtonWithoutGestureInsetStillPadsFully() {
-        assertEquals(144, KeyboardBottomInset.resolve(144, 0, 0, 18))
+    fun gestureNavigationUsesTheGestureBarHeight() {
+        assertEquals(63, KeyboardBottomInset.resolve(63, 63, 63))
     }
 
     @Test
-    fun gestureNavigationUsesOnlySmallSpacing() {
-        assertEquals(18, KeyboardBottomInset.resolve(72, 0, 72, 18))
+    fun mandatoryGestureInsetIsUsedWhenNavigationBarsReportNothing() {
+        assertEquals(48, KeyboardBottomInset.resolve(0, 48, 0))
     }
 
     @Test
-    fun gestureSpacingNeverExceedsTheBarInset() {
-        assertEquals(12, KeyboardBottomInset.resolve(12, 0, 12, 18))
+    fun systemGestureInsetIsUsedWhenNothingElseIsReported() {
+        assertEquals(56, KeyboardBottomInset.resolve(0, 0, 56))
+    }
+
+    @Test
+    fun theLargestOverlappingInsetWins() {
+        assertEquals(63, KeyboardBottomInset.resolve(48, 56, 63))
     }
 
     @Test
     fun noNavigationBarNeedsNoPadding() {
-        assertEquals(0, KeyboardBottomInset.resolve(0, 0, 0, 18))
+        assertEquals(0, KeyboardBottomInset.resolve(0, 0, 0))
+    }
+
+    @Test
+    fun negativeInsetsAreIgnored() {
+        assertEquals(0, KeyboardBottomInset.resolve(-1, -2, 0))
     }
 }

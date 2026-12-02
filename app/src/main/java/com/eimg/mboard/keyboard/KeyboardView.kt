@@ -8,6 +8,7 @@ import com.eimg.mboard.R
 import com.eimg.mboard.core.KeyboardLayout
 import com.eimg.mboard.core.KeyboardPreferences
 import com.eimg.mboard.core.KeyboardRow
+import com.eimg.mboard.core.KeyboardRowFitter
 import com.eimg.mboard.core.KeyboardState
 
 /**
@@ -31,6 +32,12 @@ class KeyboardView(
     private val sidePadding = (4f * density).toInt()
     private val topPadding = (6f * density).toInt()
     private val bottomPadding = (6f * density).toInt()
+    private val rowGap = (4f * density).toInt()
+    private val minRowHeight = (34f * density).toInt()
+    private val maxRowHeight = (60f * density).toInt()
+    private val minNumberRowHeight = (26f * density).toInt()
+    private val maxNumberRowHeight = (46f * density).toInt()
+    private var numberRows: List<Boolean> = emptyList()
 
     init {
         orientation = VERTICAL
@@ -48,9 +55,37 @@ class KeyboardView(
         val haptics = prefs.haptics
         val longPress = prefs.longPressDelay.millis
         val rows = KeyboardLayout.rows(state)
+        numberRows = rows.map { it.numberRow }
         rows.forEachIndexed { index, row ->
             addView(buildRow(row, index == rows.lastIndex, haptics, longPress))
         }
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val mode = MeasureSpec.getMode(heightMeasureSpec)
+        if (mode != MeasureSpec.UNSPECIFIED && childCount == numberRows.size && childCount > 0) {
+            val available = MeasureSpec.getSize(heightMeasureSpec) - paddingTop - paddingBottom
+            val desired = numberRows.map { number ->
+                if (number) numberRowHeight.toInt() else rowHeight.toInt()
+            }
+            val minimum = numberRows.map { number ->
+                if (number) minNumberRowHeight else minRowHeight
+            }
+            val maximum = numberRows.map { number ->
+                if (number) maxNumberRowHeight else maxRowHeight
+            }
+            val heights = KeyboardRowFitter.fit(
+                desired, minimum, maximum,
+                gaps = rowGap * (childCount - 1),
+                availableHeight = available
+            )
+            for (index in 0 until childCount) {
+                val params = getChildAt(index).layoutParams as LayoutParams
+                params.height = heights[index]
+                params.bottomMargin = if (index == childCount - 1) 0 else rowGap
+            }
+        }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
     }
 
     private fun buildRow(row: KeyboardRow, last: Boolean, haptics: Boolean, longPress: Long): LinearLayout {
@@ -59,7 +94,7 @@ class KeyboardView(
             LayoutParams.MATCH_PARENT,
             if (row.numberRow) numberRowHeight.toInt() else rowHeight.toInt()
         )
-        params.bottomMargin = if (last) 0 else (4f * density).toInt()
+        params.bottomMargin = if (last) 0 else rowGap
         container.layoutParams = params
 
         for (spec in row.keys) {
