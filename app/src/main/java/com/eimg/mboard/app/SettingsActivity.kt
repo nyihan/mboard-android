@@ -1,9 +1,11 @@
 package com.eimg.mboard.app
 
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.RadioGroup
-import androidx.appcompat.widget.SwitchCompat
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SwitchCompat
+import androidx.appcompat.widget.Toolbar
 import com.eimg.mboard.R
 import com.eimg.mboard.core.KeyboardPreferences
 import com.eimg.mboard.core.Language
@@ -14,7 +16,11 @@ class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        applySystemBarInsets(findViewById(R.id.root), findViewById<Toolbar>(R.id.toolbar))
+        findViewById<Toolbar>(R.id.toolbar).apply {
+            navigationIcon?.setTint(Color.WHITE)
+            setNavigationOnClickListener { finish() }
+        }
 
         val prefs = KeyboardPreferences(this)
 
@@ -50,10 +56,5 @@ class SettingsActivity : AppCompatActivity() {
         val view = findViewById<SwitchCompat>(id)
         view.isChecked = value
         view.setOnCheckedChangeListener { _, checked -> onChange(checked) }
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        finish()
-        return true
     }
 }

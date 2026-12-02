@@ -7,6 +7,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import com.eimg.mboard.R
 
 class MainActivity : AppCompatActivity() {
@@ -14,7 +15,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        supportActionBar?.title = getString(R.string.app_name)
+        applySystemBarInsets(findViewById(R.id.root), findViewById<Toolbar>(R.id.toolbar))
         findViewById<EditText>(R.id.practice_field).requestFocus()
 
         findViewById<Button>(R.id.pick_keyboard).setOnClickListener {

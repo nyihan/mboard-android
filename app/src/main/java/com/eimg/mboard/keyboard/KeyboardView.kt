@@ -25,12 +25,18 @@ class KeyboardView(
     private val rowHeight = (if (portrait) 50 else 42) * density
     private val numberRowHeight = (if (portrait) 38 else 32) * density
     private val keyMargin = (2f * density).toInt()
+    private val sidePadding = (4f * density).toInt()
+    private val topPadding = (6f * density).toInt()
+    private val bottomPadding = (6f * density).toInt()
 
     init {
         orientation = VERTICAL
         setBackgroundColor(ContextCompat.getColor(context, R.color.keyboard_background))
-        val side = (4f * density).toInt()
-        setPadding(side, (6f * density).toInt(), side, (6f * density).toInt())
+        setPadding(sidePadding, topPadding, sidePadding, bottomPadding)
+    }
+
+    fun setSystemBarInsets(left: Int, right: Int, bottom: Int) {
+        setPadding(sidePadding + left, topPadding, sidePadding + right, bottomPadding + bottom)
     }
 
     fun render(state: KeyboardState) {

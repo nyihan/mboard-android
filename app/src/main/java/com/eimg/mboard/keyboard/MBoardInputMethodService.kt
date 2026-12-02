@@ -7,6 +7,8 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.eimg.mboard.core.BurmeseComposition
 import com.eimg.mboard.core.EnglishFieldLayout
 import com.eimg.mboard.core.KeyAction
@@ -37,6 +39,13 @@ class MBoardInputMethodService : InputMethodService() {
 
     override fun onCreateInputView(): View {
         val view = KeyboardView(this, ::handleKey, ::insertAlternate)
+        ViewCompat.setOnApplyWindowInsetsListener(view) { target, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            (target as KeyboardView).setSystemBarInsets(bars.left, bars.right, bars.bottom)
+            insets
+        }
         keyboardView = view
         syncPreferences()
         view.render(state)
@@ -67,6 +76,7 @@ class MBoardInputMethodService : InputMethodService() {
         syncPreferences()
         if (state.layer == KeyboardLayer.LETTERS) updateAutoShift()
         render()
+        keyboardView?.requestApplyInsets()
     }
 
     override fun onFinishInput() {

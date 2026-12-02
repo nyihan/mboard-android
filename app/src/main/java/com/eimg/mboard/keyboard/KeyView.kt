@@ -3,6 +3,7 @@ package com.eimg.mboard.keyboard
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -17,6 +18,7 @@ import android.widget.PopupWindow
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.eimg.mboard.R
+import com.eimg.mboard.core.AlternatePopupPlacement
 import com.eimg.mboard.core.KeySpec
 import com.eimg.mboard.core.KeyStyle
 import com.eimg.mboard.core.LetterKey
@@ -211,9 +213,20 @@ class KeyView(
         selected = spec.defaultAlternative.coerceIn(0, spec.alternatives.lastIndex)
         val count = spec.alternatives.size
         popupColumns = if (count > 8) 8 else count
-        cellWidth = (46f * density).toInt()
-        cellHeight = (46f * density).toInt()
+        val margin = (4f * density).toInt()
         val padding = (4f * density).toInt()
+        cellHeight = (46f * density).toInt()
+
+        val frame = Rect()
+        rootView.getWindowVisibleDisplayFrame(frame)
+        val screenWidth = if (frame.width() > 0) frame.width() else resources.displayMetrics.widthPixels
+        cellWidth = AlternatePopupPlacement.cellWidth(
+            columns = popupColumns,
+            screenWidth = screenWidth,
+            padding = padding,
+            margin = margin,
+            preferred = cellHeight
+        )
 
         val column = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         val rows = (count + popupColumns - 1) / popupColumns
@@ -249,9 +262,22 @@ class KeyView(
         val popupHeight = column.measuredHeight
         val location = IntArray(2)
         getLocationOnScreen(location)
-        popupLeft = location[0] + width / 2 - popupWidth / 2
-        popupTop = location[1] - popupHeight - (4f * density).toInt()
-        if (popupTop < 0) popupTop = location[1] + height
+        val placement = AlternatePopupPlacement.position(
+            anchorLeft = location[0],
+            anchorTop = location[1],
+            anchorWidth = width,
+            anchorHeight = height,
+            popupWidth = popupWidth,
+            popupHeight = popupHeight,
+            frameLeft = frame.left,
+            frameTop = frame.top,
+            frameRight = frame.right,
+            frameBottom = frame.bottom,
+            gap = (6f * density).toInt(),
+            margin = margin
+        )
+        popupLeft = placement.left
+        popupTop = placement.top
 
         val window = PopupWindow(column, popupWidth, popupHeight, false).apply {
             isTouchable = false
@@ -260,8 +286,15 @@ class KeyView(
             inputMethodMode = PopupWindow.INPUT_METHOD_NOT_NEEDED
             elevation = 8f * density
         }
+        val rootLocation = IntArray(2)
+        rootView.getLocationOnScreen(rootLocation)
         try {
-            window.showAtLocation(rootView, Gravity.NO_GRAVITY, popupLeft, popupTop)
+            window.showAtLocation(
+                rootView,
+                Gravity.NO_GRAVITY,
+                popupLeft - rootLocation[0],
+                popupTop - rootLocation[1]
+            )
         } catch (error: RuntimeException) {
             showingAlternates = false
             popupItems = emptyList()
