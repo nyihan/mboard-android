@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MBoard</string>
+    <string name="ime_name">MBoard ကီးဘုတ်</string>
+    <string name="subtype_english">English</string>
+    <string name="subtype_burmese">မြန်မာ</string>
+
+    <string name="main_title">MBoard</string>
+    <string name="main_subtitle">မြန်မာ + English အော့ဖ်လိုင်းကီးဘုတ် (Android MVP)</string>
+    <string name="practice_heading">စမ်းသပ်စာရိုက်ရန်</string>
+    <string name="practice_hint">ဤနေရာတွင် စာရိုက်၍ စမ်းသပ်ပါ…</string>
+    <string name="pick_keyboard">ကီးဘုတ်ရွေးရန်</string>
+    <string name="open_ime_settings">ကီးဘုတ်ဖွင့်ရန်</string>
+    <string name="open_settings">ကီးဘုတ်ဆက်တင်များ</string>
+    <string name="setup_heading">ကီးဘုတ်ထည့်ရန်</string>
+    <string name="setup_guide">၁။ “ကီးဘုတ်ဖွင့်ရန်” ကိုနှိပ်ပြီး MBoard ကို ဖွင့်ပါ။\n၂။ “ကီးဘုတ်ရွေးရန်” ကိုနှိပ်ပြီး MBoard ကို ရွေးပါ။\n၃။ ဤနေရာတွင် စာရိုက်စမ်းပါ။ ဘာသာစကားပြောင်းရန် Space ၏ ဘယ်ဘက်ရှိ ခလုတ်ကို နှိပ်ပါ။</string>
+    <string name="disable_note">စက်တွင်း ကီးဘုတ်များကို Settings → System → Languages &amp; input → On-screen keyboard မှ စီမံနိုင်သည်။</string>
+
+    <string name="settings_title">ကီးဘုတ်ဆက်တင်များ</string>
+    <string name="settings_language_heading">စတင် ဘာသာစကား</string>
+    <string name="settings_language_burmese">မြန်မာ</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_typing_heading">စာရိုက်ခြင်း</string>
+    <string name="settings_number_row">ဂဏန်းတန်း ပြရန်</string>
+    <string name="settings_number_row_summary">စာလုံးတန်းအပေါ်တွင် ၁–၀ / 1–0 ထည့်သည်</string>
+    <string name="settings_key_alternatives">အစားထိုးအက္ခရာ အရိပ်အမြွက်</string>
+    <string name="settings_key_alternatives_summary">ဖိနှိပ်လျှင် ရမည့် ပထမ ရွေးချယ်မှုကို ပြသည်</string>
+    <string name="settings_auto_capitalization">အင်္ဂလိပ်စာ အလိုအလျောက် စာလုံးကြီးစခြင်း</string>
+    <string name="settings_auto_capitalization_summary">ဝါကျအစတွင် English စာလုံးကြီးဖြင့် စသည်</string>
+    <string name="settings_haptics">ခလုတ်နှိပ်ချိန် တုန်ခါမှု</string>
+    <string name="settings_haptics_summary">ကီးနှိပ်တိုင်း အနည်းငယ် တုန်ခါသည်</string>
+    <string name="settings_long_press_heading">ဖိထားရန် အချိန်</string>
+    <string name="settings_long_press_short">တို</string>
+    <string name="settings_long_press_normal">ပုံမှန်</string>
+    <string name="settings_long_press_long">ရှည်</string>
+    <string name="settings_applies_note">ပြောင်းလဲမှုများကို ကီးဘုတ် နောက်တစ်ကြိမ် ဖွင့်ချိန်တွင် ကျင့်သုံးသည်။</string>
+</resources>

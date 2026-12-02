@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_blue">#2563EB</color>
+    <color name="brand_blue_dark">#1E40AF</color>
+    <color name="keyboard_background">#D1D5DB</color>
+    <color name="key_letter">#FFFFFF</color>
+    <color name="key_modifier">#CBD5E1</color>
+    <color name="key_language">#BFDBFE</color>
+    <color name="key_pressed">#94A3B8</color>
+    <color name="key_text">#111827</color>
+    <color name="key_hint">#6B7280</color>
+    <color name="key_popup_surface">#F3F4F6</color>
+    <color name="key_popup_selected">#BFDBFE</color>
+    <color name="page_background">#F8FAFC</color>
+    <color name="page_text">#0F172A</color>
+    <color name="page_secondary">#475569</color>
+</resources>

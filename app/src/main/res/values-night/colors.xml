@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="keyboard_background">#1F2937</color>
+    <color name="key_letter">#4B5563</color>
+    <color name="key_modifier">#374151</color>
+    <color name="key_language">#1E3A5F</color>
+    <color name="key_pressed">#6B7280</color>
+    <color name="key_text">#F9FAFB</color>
+    <color name="key_hint">#9CA3AF</color>
+    <color name="key_popup_surface">#374151</color>
+    <color name="key_popup_selected">#26476B</color>
+    <color name="page_background">#0F172A</color>
+    <color name="page_text">#F8FAFC</color>
+    <color name="page_secondary">#CBD5E1</color>
+</resources>
