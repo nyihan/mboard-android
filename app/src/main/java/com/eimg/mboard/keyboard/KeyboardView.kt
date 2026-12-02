@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.eimg.mboard.R
+import com.eimg.mboard.core.KeyboardHeightLimit
 import com.eimg.mboard.core.KeyboardLayout
 import com.eimg.mboard.core.KeyboardPreferences
 import com.eimg.mboard.core.KeyboardRow
@@ -34,9 +35,7 @@ class KeyboardView(
     private val bottomPadding = (6f * density).toInt()
     private val rowGap = (4f * density).toInt()
     private val minRowHeight = (34f * density).toInt()
-    private val maxRowHeight = (60f * density).toInt()
     private val minNumberRowHeight = (26f * density).toInt()
-    private val maxNumberRowHeight = (46f * density).toInt()
     private var numberRows: List<Boolean> = emptyList()
 
     init {
@@ -64,18 +63,20 @@ class KeyboardView(
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val mode = MeasureSpec.getMode(heightMeasureSpec)
         if (mode != MeasureSpec.UNSPECIFIED && childCount == numberRows.size && childCount > 0) {
-            val available = MeasureSpec.getSize(heightMeasureSpec) - paddingTop - paddingBottom
+            val windowHeight = MeasureSpec.getSize(heightMeasureSpec)
+            val maxHeight = KeyboardHeightLimit.maxHeight(
+                screenHeight = resources.displayMetrics.heightPixels,
+                windowHeight = windowHeight
+            )
+            val available = maxHeight - paddingTop - paddingBottom
             val desired = numberRows.map { number ->
                 if (number) numberRowHeight.toInt() else rowHeight.toInt()
             }
             val minimum = numberRows.map { number ->
                 if (number) minNumberRowHeight else minRowHeight
             }
-            val maximum = numberRows.map { number ->
-                if (number) maxNumberRowHeight else maxRowHeight
-            }
             val heights = KeyboardRowFitter.fit(
-                desired, minimum, maximum,
+                desired, minimum,
                 gaps = rowGap * (childCount - 1),
                 availableHeight = available
             )

@@ -6,13 +6,25 @@ import org.junit.Test
 class KeyboardRowFitterTest {
 
     @Test
-    fun shrinksRowsWhenTheWindowIsShorterThanDesired() {
+    fun keepsDesignHeightWhenRowsFit() {
+        assertEquals(
+            listOf(100, 100),
+            KeyboardRowFitter.fit(
+                desired = listOf(100, 100),
+                minimum = listOf(10, 10),
+                gaps = 10,
+                availableHeight = 260
+            )
+        )
+    }
+
+    @Test
+    fun shrinksRowsWhenTheWindowIsShorterThanTheDesign() {
         assertEquals(
             listOf(75, 75),
             KeyboardRowFitter.fit(
                 desired = listOf(100, 100),
                 minimum = listOf(10, 10),
-                maximum = listOf(200, 200),
                 gaps = 10,
                 availableHeight = 160
             )
@@ -20,29 +32,14 @@ class KeyboardRowFitterTest {
     }
 
     @Test
-    fun expandsRowsIntoSpareWindowHeight() {
+    fun neverExpandsRowsIntoSpareWindowHeight() {
         assertEquals(
-            listOf(120, 120),
+            listOf(100, 100),
             KeyboardRowFitter.fit(
                 desired = listOf(100, 100),
                 minimum = listOf(10, 10),
-                maximum = listOf(200, 200),
                 gaps = 10,
-                availableHeight = 250
-            )
-        )
-    }
-
-    @Test
-    fun neverExpandsBeyondMaximumRowHeight() {
-        assertEquals(
-            listOf(110, 110),
-            KeyboardRowFitter.fit(
-                desired = listOf(100, 100),
-                minimum = listOf(10, 10),
-                maximum = listOf(110, 110),
-                gaps = 10,
-                availableHeight = 300
+                availableHeight = 500
             )
         )
     }
@@ -54,7 +51,6 @@ class KeyboardRowFitterTest {
             KeyboardRowFitter.fit(
                 desired = listOf(100, 100),
                 minimum = listOf(60, 60),
-                maximum = listOf(200, 200),
                 gaps = 10,
                 availableHeight = 100
             )
@@ -62,15 +58,14 @@ class KeyboardRowFitterTest {
     }
 
     @Test
-    fun scalesNumberAndLetterRowsProportionally() {
+    fun shrinksNumberAndLetterRowsProportionally() {
         assertEquals(
-            listOf(85, 107, 107),
+            listOf(68, 85, 85),
             KeyboardRowFitter.fit(
                 desired = listOf(80, 100, 100),
                 minimum = listOf(20, 20, 20),
-                maximum = listOf(200, 200, 200),
                 gaps = 20,
-                availableHeight = 320
+                availableHeight = 260
             )
         )
     }
@@ -82,7 +77,6 @@ class KeyboardRowFitterTest {
             KeyboardRowFitter.fit(
                 desired = listOf(80, 100),
                 minimum = listOf(20, 20),
-                maximum = listOf(200, 200),
                 gaps = 10,
                 availableHeight = 0
             )
@@ -93,7 +87,7 @@ class KeyboardRowFitterTest {
     fun emptyLayoutStaysEmpty() {
         assertEquals(
             emptyList<Int>(),
-            KeyboardRowFitter.fit(emptyList(), emptyList(), emptyList(), 0, 100)
+            KeyboardRowFitter.fit(emptyList(), emptyList(), 0, 100)
         )
     }
 }
